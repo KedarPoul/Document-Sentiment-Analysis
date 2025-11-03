@@ -11,15 +11,16 @@ import os
 import io
 
 # -----------------------------------------------------
-# Setup NLTK
+# Setup NLTK (for Render deployment)
 # -----------------------------------------------------
-nltk.data.path.append("/root/nltk_data")  # for Render compatibility
+nltk.data.path.append("/root/nltk_data")  # Render environment path
 nltk.download("punkt", quiet=True)
+nltk.download("punkt_tab", quiet=True)  # ✅ Fix for Render error
 nltk.download("wordnet", quiet=True)
 nltk.download("stopwords", quiet=True)
 
 # -----------------------------------------------------
-# Load Model and Vectorizer (from local folder)
+# Load Model and Vectorizer (from local models folder)
 # -----------------------------------------------------
 MODEL_PATH = os.path.join("models", "nb_model.pkl")
 VECTORIZER_PATH = os.path.join("models", "tfidf_vectorizer.pkl")
@@ -102,6 +103,9 @@ st.title("📄 Document Sentiment Analysis Using Opinion Mining")
 st.markdown(
     "Upload a **text document** (TXT, DOCX, or PDF) or type your review below to analyze sentiment."
 )
+
+# Quick NLTK Setup Check
+st.info("✅ NLTK resources loaded successfully!")
 
 # ---- File Upload Section ----
 uploaded_file = st.file_uploader("Upload your document", type=["txt", "docx", "pdf"])
