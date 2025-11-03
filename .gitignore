@@ -1,0 +1,18 @@
+# Ignore dataset and temporary folders
+data/
+notebooks/
+figures/
+
+# Ignore cached and environment files
+__pycache__/
+*.pyc
+.DS_Store
+
+# Ignore model checkpoints (optional if large)
+*.pkl
+!models/nb_model.pkl
+!models/tfidf_vectorizer.pkl
+
+# Ignore virtual environment
+venv/
+.env/
